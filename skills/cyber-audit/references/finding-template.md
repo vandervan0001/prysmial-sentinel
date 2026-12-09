@@ -14,5 +14,7 @@ Complete each field from the observations:
 - Regression test, before/after result and fix reference.
 - CWE reference or versioned requirement checked against the source.
 - Limits and information still needed.
+- Finding author, independent reviewer, review method/decision and exact reviewed revision when independent verification is claimed.
+- Evidence collector, collection time and integrity digest; local collected path when byte verification is requested.
 
 A screenshot or HTTP status alone does not establish account, object and state context. A `403` returned for an already expired token does not verify access control on the object.

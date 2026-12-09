@@ -15,6 +15,7 @@ python3 skills/cyber-audit/scripts/audit.py normalize /path/semgrep.json --forma
 python3 skills/cyber-audit/scripts/audit.py normalize /path/codeql.sarif --format sarif --out /private/path/codeql-candidates.json
 python3 skills/cyber-audit/scripts/audit.py report /private/path/candidates.json --out /private/path/candidates.md
 python3 skills/cyber-audit/scripts/assessment.py /private/path/assessment.json
+python3 skills/cyber-audit/scripts/assessment.py /private/path/assessment.json --require-independent-review --evidence-root /private/path/collected
 ```
 
 Output paths must be new. Writes refuse to replace existing evidence. Supported imports are Semgrep JSON, SARIF 2.1.0, Gitleaks JSON and Trivy SchemaVersion 2. Unknown variants fail explicitly. Imports make no enrichment requests.
@@ -47,6 +48,7 @@ The scanner rejects relative executable-search paths and scanner binaries inside
 | Native code | ASan, UBSan, TSan, Miri, AFL++, libFuzzer | Isolated build, real API, corpus, watchdog and resources |
 | Mobile and firmware | MobSF, JADX, Ghidra, Frida | Artifact, laboratory device and isolated extraction |
 | AI | PyRIT, garak, AgentDojo | Model/version, synthetic data, simulated tools and budget |
+| Agent skills | Cisco Skill Scanner | Pinned version, local/remote analyzer behavior, false positives, errors and source-sharing permissions |
 | Smart contracts | Slither, Foundry, Echidna | Compiler, invariants and local chain |
 | Detection | Sigma, YARA-X, Suricata | Engine version, ingested fields and positive/negative corpus |
 

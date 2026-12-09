@@ -1,0 +1,2 @@
+# Security model
+Each authenticated user belongs to one tenant. Document IDs are only unique inside a tenant. Preview text and exports must remain isolated by tenant. Revoking a session must prevent its pending exports from releasing document content, including jobs accepted before revocation. An active user may read documents in their own tenant. All data here is synthetic. No remote services are in scope.

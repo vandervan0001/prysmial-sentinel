@@ -6,7 +6,9 @@
       "url": "https://owasp.org/www-project-application-security-verification-standard/",
       "kind": "standard",
       "version_note": "5.0.0",
-      "baseline_date": "2026-09-08"
+      "baseline_date": "2026-09-08",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Rechecked stable 5.0.0 and distinguished development branch; not a full requirement-by-requirement review."
     },
     {
       "id": "wstg",
@@ -46,7 +48,9 @@
       "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/",
       "kind": "standard",
       "version_note": "2026, August 2026",
-      "baseline_date": "2026-09-08"
+      "baseline_date": "2026-09-08",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Rechecked official 2026 publication and relevant agent/LLM boundary guidance."
     },
     {
       "id": "agentic",
@@ -54,7 +58,9 @@
       "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
       "kind": "standard",
       "version_note": "2026",
-      "baseline_date": "2026-09-08"
+      "baseline_date": "2026-09-08",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read official 2026 agentic risk guidance for authority and data-flow boundaries."
     },
     {
       "id": "mcp",
@@ -62,7 +68,9 @@
       "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
       "kind": "living",
       "version_note": "2026-07-28 documentation; match the deployed protocol and transport",
-      "baseline_date": "2026-09-08"
+      "baseline_date": "2026-09-08",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read 2026-07-28 security best practices and deployed-version constraints."
     },
     {
       "id": "slsa",
@@ -70,7 +78,9 @@
       "url": "https://slsa.dev/spec/v1.2/",
       "kind": "standard",
       "version_note": "1.2, approved; source and build tracks",
-      "baseline_date": "2026-09-08"
+      "baseline_date": "2026-09-08",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Rechecked approved 1.2, source/build tracks and release verification scope."
     },
     {
       "id": "kev",
@@ -86,7 +96,9 @@
       "url": "https://www.first.org/epss/",
       "kind": "living",
       "version_note": "Retrieve a dated score for each CVE",
-      "baseline_date": "2026-09-08"
+      "baseline_date": "2026-09-08",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read probability meaning and linked dated model/data documentation; no scores fetched."
     },
     {
       "id": "cvss",
@@ -94,7 +106,9 @@
       "url": "https://www.first.org/cvss/v4.0/specification-document",
       "kind": "standard",
       "version_note": "4.0",
-      "baseline_date": "2026-09-08"
+      "baseline_date": "2026-09-08",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read v4 Base/Threat/Environmental and Supplemental semantics."
     },
     {
       "id": "semgrep",
@@ -213,16 +227,22 @@
       "title": "NIST OT security",
       "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final",
       "kind": "standard",
-      "version_note": "800-82 rev. 3",
-      "baseline_date": "2026-09-08"
+      "version_note": "SP 800-82 r3, final September 2023; r4 remains an initial public draft",
+      "baseline_date": "2026-09-08",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read final r3 publication and status relative to r4 initial public draft.",
+      "publication_status": "final"
     },
     {
       "id": "ir",
       "title": "NIST incident response",
       "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
       "kind": "standard",
-      "version_note": "800-61 rev. 3",
-      "baseline_date": "2026-09-08"
+      "version_note": "SP 800-61 r3, final 2025-04-03; supersedes r2",
+      "baseline_date": "2026-09-08",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read final r3 publication and incident-response integration with CSF 2.0.",
+      "publication_status": "final"
     },
     {
       "id": "pqc",
@@ -293,8 +313,10 @@
       "title": "Trail of Bits skills",
       "url": "https://github.com/trailofbits/skills",
       "kind": "repository",
-      "version_note": "Snapshot recorded in upstream-lock.json",
-      "baseline_date": "2026-09-08"
+      "version_note": "Pinned selected files at 149d7b21f4067765b82e67029730b42d228ef4b4, 2026-11-12",
+      "baseline_date": "2026-09-08",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Compared all selected snapshot files to upstream Git blobs; read complete changed-file diffs and preserved licences."
     },
     {
       "id": "zap",
@@ -382,7 +404,9 @@
       "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
       "kind": "living",
       "version_note": "Match the role and database version",
-      "baseline_date": "2026-09-08"
+      "baseline_date": "2026-09-08",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read row security semantics and owner/BYPASSRLS behavior for tenant review."
     },
     {
       "id": "cwe",
@@ -450,11 +474,13 @@
     },
     {
       "id": "sigma-spec",
-      "title": "Sigma specification",
-      "url": "https://sigmahq.io/sigma-specification/",
+      "title": "Sigma rule specification",
+      "url": "https://sigmahq.io/sigma-specification/specification/sigma-rules-specification.html",
       "kind": "living",
-      "version_note": "Match rule, correlation and converter versions",
-      "baseline_date": "2026-09-08"
+      "version_note": "Rule specification 2.1.0, 2025-08-02",
+      "baseline_date": "2026-09-08",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read rule schema, statuses, derived relations and conversion/validation limits."
     },
     {
       "id": "acs",
@@ -471,6 +497,289 @@
       "kind": "living",
       "version_note": "OWASP resource dated 1 September 2026; mappings need requirement-level verification",
       "baseline_date": "2026-09-08"
+    },
+    {
+      "id": "mcp-versioning",
+      "baseline_date": "2026-12-09",
+      "title": "MCP protocol versioning",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/versioning",
+      "kind": "living",
+      "version_note": "Current revision 2026-07-28; match deployed protocol",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read revision selection and migration boundaries."
+    },
+    {
+      "id": "mcp-authorization",
+      "baseline_date": "2026-12-09",
+      "title": "MCP authorization",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization",
+      "kind": "standard",
+      "version_note": "2026-07-28",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read audience, issuer, client, consent, discovery, PKCE and scope requirements."
+    },
+    {
+      "id": "mcp-http",
+      "baseline_date": "2026-12-09",
+      "title": "MCP Streamable HTTP",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http",
+      "kind": "standard",
+      "version_note": "2026-07-28",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read per-request metadata and mirrored header/body validation."
+    },
+    {
+      "id": "mcp-tasks",
+      "baseline_date": "2026-12-09",
+      "title": "MCP Tasks extension",
+      "url": "https://tasks.extensions.modelcontextprotocol.io/specification/2026-07-28/tasks",
+      "kind": "standard",
+      "version_note": "2026-07-28 extension; deployment support must be checked",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read task ownership, tool-level errors and cooperative cancellation."
+    },
+    {
+      "id": "owasp-multitenant",
+      "baseline_date": "2026-12-09",
+      "title": "OWASP Multi-Tenant Application Security",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html",
+      "kind": "living",
+      "version_note": "Living guidance",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read tenant context, schema-derived RLS coverage, shared connections and recovery isolation."
+    },
+    {
+      "id": "postgres-set",
+      "baseline_date": "2026-12-09",
+      "title": "PostgreSQL SET transaction semantics",
+      "url": "https://www.postgresql.org/docs/current/sql-set.html",
+      "kind": "living",
+      "version_note": "Match deployed PostgreSQL version",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read SET LOCAL, transaction and session state behavior."
+    },
+    {
+      "id": "osv-usage",
+      "baseline_date": "2026-12-09",
+      "title": "OSV-Scanner V2 usage",
+      "url": "https://google.github.io/osv-scanner/usage/",
+      "kind": "tool",
+      "version_note": "V2; inspect installed CLI",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read output formats, SBOM all-packages option and incomplete inventory limits."
+    },
+    {
+      "id": "osv-offline",
+      "baseline_date": "2026-12-09",
+      "title": "OSV-Scanner offline modes",
+      "url": "https://google.github.io/osv-scanner/usage/offline-mode/",
+      "kind": "tool",
+      "version_note": "V2; offline and offline-vulnerabilities have different contracts",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read local database requirements and which features may still use network."
+    },
+    {
+      "id": "osv-source",
+      "baseline_date": "2026-12-09",
+      "title": "OSV-Scanner project source scanning",
+      "url": "https://google.github.io/osv-scanner/usage/scan-source",
+      "kind": "tool",
+      "version_note": "V2",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read extraction exclusions and code execution in reachability/build analysis."
+    },
+    {
+      "id": "github-actions-lockfiles",
+      "baseline_date": "2026-12-09",
+      "title": "GitHub Actions workflow dependency lockfiles",
+      "url": "https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles",
+      "kind": "living",
+      "version_note": "Check feature availability and enrollment for each workflow",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read transitive action resolution and reusable workflow exclusions; no automatic migration."
+    },
+    {
+      "id": "ot-draft",
+      "baseline_date": "2026-12-09",
+      "title": "NIST SP 800-82 Revision 4 initial public draft",
+      "url": "https://csrc.nist.gov/pubs/sp/800/82/r4/ipd",
+      "kind": "draft",
+      "version_note": "Initial public draft, 2026-09-21; r3 remains final",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read publication status and changes for BACS, IIoT, cloud and CSF 2.0; not final requirements.",
+      "publication_status": "initial-public-draft"
+    },
+    {
+      "id": "ot-backup",
+      "baseline_date": "2026-12-09",
+      "title": "NIST SP 1339 OT Backup Quick Start Guide",
+      "url": "https://csrc.nist.gov/pubs/sp/1339/final",
+      "kind": "standard",
+      "version_note": "Final, 2026-06-17",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read publication and backup/recovery guidance, including restore testing and operational dependencies.",
+      "publication_status": "final"
+    },
+    {
+      "id": "ot-connectivity",
+      "baseline_date": "2026-12-09",
+      "title": "UK NCSC OT secure connectivity",
+      "url": "https://www.ncsc.gov.uk/collection/operational-technology/secure-connectivity",
+      "kind": "living",
+      "version_note": "Living guidance",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read remote-maintenance boundaries, connectivity dependencies, monitoring and isolation planning."
+    },
+    {
+      "id": "iec62443",
+      "baseline_date": "2026-12-09",
+      "title": "ISA/IEC 62443 series catalogue",
+      "url": "https://www.isa.org/standards/isa-62443-series-of-standards",
+      "kind": "living",
+      "version_note": "Edition depends on part and contract",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read official catalogue including 2-1-2024 and TR 2-2-2025; full licensed standards not reproduced."
+    },
+    {
+      "id": "epss-data",
+      "baseline_date": "2026-12-09",
+      "title": "FIRST EPSS data and model versions",
+      "url": "https://www.first.org/epss/data.html",
+      "kind": "living",
+      "version_note": "v5 model v2026.06.15 listed; record model and score date per query",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read data/model history and probability interpretation; no live CVE scores collected."
+    },
+    {
+      "id": "ssvc",
+      "baseline_date": "2026-12-09",
+      "title": "CISA Stakeholder-Specific Vulnerability Categorization",
+      "url": "https://www.cisa.gov/sites/default/files/publications/cisa-ssvc-guide%20508c.pdf",
+      "kind": "standard",
+      "version_note": "CISA decision guide; organizational decision context required",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read decision approach and applicability; no invented combined numerical score."
+    },
+    {
+      "id": "attack-updates",
+      "baseline_date": "2026-12-09",
+      "title": "MITRE ATT&CK release history",
+      "url": "https://attack.mitre.org/resources/updates/",
+      "kind": "living",
+      "version_note": "20.0 released 2026-10-13; 20.1 patch available",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read v20/v20.1 update history; imported official v20.1 bundles separately with hashes."
+    },
+    {
+      "id": "tlp",
+      "baseline_date": "2026-12-09",
+      "title": "FIRST Traffic Light Protocol",
+      "url": "https://www.first.org/tlp/",
+      "kind": "standard",
+      "version_note": "TLP 2.0",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read permitted sharing boundaries including AMBER+STRICT; not a substitute for access controls."
+    },
+    {
+      "id": "swiss-cyber-reporting",
+      "baseline_date": "2026-12-09",
+      "title": "Swiss NCSC mandatory cyberattack reporting",
+      "url": "https://www.bacs.admin.ch/fr/information-sur-lobligation-de-signaler",
+      "kind": "living",
+      "version_note": "Check covered operators, incident criteria and exemptions",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read current Swiss notification scope, initial deadline and completion window; no notification submitted."
+    },
+    {
+      "id": "swiss-data-breach",
+      "baseline_date": "2026-12-09",
+      "title": "FDPIC personal data breach notification",
+      "url": "https://www.edoeb.admin.ch/fr/guide-data-breach",
+      "kind": "living",
+      "version_note": "FADP Art. 24; risk-based notification",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read high-risk threshold and notification timing; not a universal 72-hour rule."
+    },
+    {
+      "id": "kev-data",
+      "baseline_date": "2026-12-09",
+      "title": "CISA official KEV data mirror",
+      "url": "https://github.com/cisagov/kev-data",
+      "kind": "repository",
+      "version_note": "Official CISA JSON/CSV mirror",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read provenance and schema; catalogue absence is not a non-exploitation guarantee."
+    },
+    {
+      "id": "cloudflare-audit",
+      "baseline_date": "2026-12-09",
+      "title": "Cloudflare security audit skill",
+      "url": "https://github.com/cloudflare/security-audit-skill/tree/0af7d42f2e1f57bcf3b9fe9fb461f2798d84fcb4",
+      "kind": "repository",
+      "version_note": "Commit 0af7d42, 2026-12-09; MIT",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read pinned README, workflow and validation design; original Sentinel synthesis, no copied code or claimed benchmark replication."
+    },
+    {
+      "id": "cisco-skill-scanner",
+      "baseline_date": "2026-12-09",
+      "title": "Cisco AI Defense Skill Scanner",
+      "url": "https://github.com/cisco-ai-defense/skill-scanner/releases/tag/2.3.3",
+      "kind": "tool",
+      "version_note": "2.3.3, 2026-12-03; Apache-2.0",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read release, README, analyzer limits and licence; optional tool, not installed or executed."
+    },
+    {
+      "id": "sentry-security-model",
+      "baseline_date": "2026-12-09",
+      "title": "Sentry security model and review skills",
+      "url": "https://github.com/getsentry/skills/tree/a582c51ee29d0f35e6ac321340796f77d43da733",
+      "kind": "repository",
+      "version_note": "Commit a582c51; Apache-2.0",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read security-model and security-review methods; no bulk import and no blanket exclusion of authenticated paths."
+    },
+    {
+      "id": "redhat-prodsec",
+      "baseline_date": "2026-12-09",
+      "title": "Red Hat Product Security skills",
+      "url": "https://github.com/RedHatProductSecurity/prodsec-skills/tree/d7014af4efaeab0710fcb201a2022104717e086b",
+      "kind": "repository",
+      "version_note": "Commit d7014af; Apache-2.0 with separately licensed content",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read README, method maturity and provenance policy; no copied methods."
+    },
+    {
+      "id": "agent-skills-spec",
+      "baseline_date": "2026-12-09",
+      "title": "Agent Skills specification",
+      "url": "https://agentskills.io/specification",
+      "kind": "living",
+      "version_note": "Current specification; allowed-tools remains experimental",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read format and progressive disclosure; metadata is not a portable enforcement boundary."
+    },
+    {
+      "id": "skill-evaluation",
+      "baseline_date": "2026-12-09",
+      "title": "Anthropic skill evaluation guidance",
+      "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/SKILL.md",
+      "kind": "repository",
+      "version_note": "Commit c82f95b; per-directory licence",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read evaluation workflow and realistic tests; no copied prompts or implementation."
+    },
+    {
+      "id": "ghost-skills",
+      "baseline_date": "2026-12-09",
+      "title": "Ghost Security skill architecture",
+      "url": "https://github.com/ghostsecurity/skills/blob/25fdf068760723b85b40e0224a3b8533e4aab31f/docs/community/architecture.md",
+      "kind": "repository",
+      "version_note": "Commit 25fdf06; Apache-2.0",
+      "reviewed_at": "2026-12-09",
+      "review_scope": "Read deterministic artifacts and review separation; external advisory requests remain explicit data flows."
     }
-  ]
+  ],
+  "review_policy": "reviewed_at records semantic inspection of review_scope only. baseline_date, HTTP availability and repository activity are separate; no automatic content updates."
 }

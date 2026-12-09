@@ -17,4 +17,6 @@ Read the [shared contract](../cyber-audit/references/engagement.md). Start from 
 
 Read the [domain guide](references/domain.md) for tool selection and handoffs. Bundled third-party references do not authorize tool execution.
 
+Use [telemetry validation](references/telemetry-validation.md) before claiming coverage or interpreting a negative hunt. Report separately whether the rule parsed, matched stored fixtures, ran against collected data and delivered an alert. A source rule's `stable` status does not establish that it works in the local pipeline.
+
 Report findings with the [evidence template](../cyber-audit/references/finding-template.md), separating verified coverage, hypotheses and untested checks.

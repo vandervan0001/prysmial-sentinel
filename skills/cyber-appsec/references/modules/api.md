@@ -14,6 +14,8 @@
 
 6. Use the [targeted verification cases](../parser-boundaries.md) when this surface is present. Select cases for the actual architecture and record the observed limits.
 
+7. For multi-tenant services, use the [authorization lifecycle](../authorization-lifecycle.md) to discover missing table policies and test the actual request role, reused connections, signed object URLs and tenant recovery. A tenant identifier supplied by the caller does not establish membership.
+
 ## Required evidence
 
 Keep the minimal sanitized request, identity, object, response and effect. A 200 response with no objects can hide incorrectly combined filters; check against a known existing object.
@@ -28,5 +30,6 @@ Use ZAP, Burp or contract tests within the authorized scope. OpenAPI-generated t
 - [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/): 5.0.0.
 - [OWASP WSTG](https://owasp.org/www-project-web-security-testing-guide/): Check the stable version when starting the review.
 - [PostgreSQL row security](https://www.postgresql.org/docs/current/ddl-rowsecurity.html): Match the role and database version.
+- [OWASP multi-tenant security](https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html): Schema coverage, storage and background processing.
 
 For recent requirements or vulnerabilities, use the [research method](../../../cyber-audit/references/research-policy.md).

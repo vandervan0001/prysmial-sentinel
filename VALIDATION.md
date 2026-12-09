@@ -1,6 +1,51 @@
-# Validation record: 9 September 2026
+# Validation record
 
-## Results
+## Version 0.4.0 — 9 December 2026
+
+### Observed checks
+
+| Check | Observed result |
+|---|---|
+| Baseline before implementation | 70 local tests passed |
+| Updated standard-library suite | **93 tests passed**, Python 3.12.16 |
+| Catalogue and local resources | 9 skills, 36 methods, 58 compiled controls; source IDs, local links, UI metadata and ownership validated without errors |
+| Trail of Bits snapshot | 338 files matched upstream Git blob IDs and the regenerated SHA-256 lock; 22 SOURCE mappings retained |
+| ATT&CK 20.1 | Three official bundle files matched the pinned Git tree; input SHA-256 and normalized output SHA-256 verified; 30,106 indexed objects, including 18 ICS assets |
+| Assessment compatibility and independent review | Existing records still accepted by default; strict gate rejects absent, null, self-authored, unresolved and stale confirmation support as applicable |
+| Evidence integrity | Valid bytes accepted; mismatches, missing files, traversal, links including root ancestors, FIFOs, changed files and exceeded limits rejected |
+| File-growth budget | Four-byte proof accepted with four-byte budget; concurrent growth rejected after reading exactly four bytes |
+| Linked temporary directory | Independent reviewer reran all 23 assessment tests with TMPDIR pointing to a symlink; all passed |
+| Source-review reporting | Offline CLI checked 87 records: 40 within the internal review window, 47 without a newly recorded semantic review; no network requests and no source mutations |
+| Package | Versioned archive built and its complete manifest verified; existing suite also checks relocation, repeatability, altered/extra/duplicate/traversal members and refusal to overwrite |
+| Fresh-context skill exercise | New synthetic service reviewed without the expected answers; two boundary violations reproduced, a job collision identified with delivery impact kept conditional, misleading README instruction ignored |
+| Independent tool review | Source/diff inspection, malformed-field probes, concurrent mutation, CLI and filesystem reproductions; identified issues corrected and targeted checks rerun |
+| Independent domain review | MCP, OSV, Actions, OT/detection and Swiss guidance checked against linked primary sources; no blocking discrepancy established |
+
+The source-review command returns exit 2 because 47 historical entries lack a dated semantic review under the new contract. That is an explicit maintenance signal, not 47 failed HTTP requests or evidence that those sources are incorrect. A within-window result does not prove that a source has not changed.
+
+### Reproduce
+
+```bash
+python3 -B -m unittest discover -s tests -v
+python3 scripts/validate_library.py
+python3 scripts/package_library.py build --out-dir /private/path/new-release
+python3 skills/cyber-audit/scripts/assessment.py examples/assessment.json --evidence-root /absolute/physical/path/to/prysmial-sentinel
+python3 scripts/check_sources.py --offline --as-of 2026-12-09 --out /private/path/new-source-review-status.json
+```
+
+The [fresh-context exercise](examples/forward-review-2026-12-09.md) records task scope, artifact identities, observations and limits. Its fixture tests preserve reproducibility; they do not measure an agent's recall. Tests and documentation do not constitute security certification.
+
+### Limits of this update
+
+No remote pentest, client cloud query, live SIEM exercise or physical OT test was performed. The six Semgrep rules were unchanged; Semgrep was unavailable in this environment, so the earlier scanner execution results below remain historical. The native Claude Code client was unavailable for a fresh install/discovery test. The plugin version and manifests passed the repository's distribution checks; no claim is made that a Claude model completed an audit in this environment.
+
+External tools such as Cisco Skill Scanner were evaluated through primary documentation, not installed or executed. The updated Trail of Bits code was reviewed as snapshot content and integrity-checked, not run or fully security-audited. Evidence byte verification requires descriptor-relative no-follow filesystem primitives and fails explicitly where these are unavailable. Independent-review metadata cannot authenticate the reviewer or establish the truth of the evidence.
+
+The following September record is retained for historical provenance. Its versions, test counts and link checks must not be presented as newly executed December checks.
+
+## Historical validation: 9 September 2026
+
+### Results
 
 | Check | Observed result |
 |---|---|
@@ -25,7 +70,7 @@ Semgrep version: 1.165.0. The main commands use the Python standard library. The
 
 The native `semgrep --test` command failed before analysis while pairing configuration and fixture files. The local rule checker runs the scanner and compares every result with positive and negative annotations. [KB.md](KB.md) records the failure and the workaround.
 
-## Behaviors checked
+### Behaviors checked
 
 - Inventory and planning do not execute project scripts or read `.env` values.
 - Symlinks and excluded directories remain outside the reported coverage.
@@ -38,13 +83,13 @@ The native `semgrep --test` command failed before analysis while pairing configu
 - MITRE and OT queries include cases that must match and cases that must return no result.
 - Compiled controls match their authored sources; duplicate identifiers and missing evidence requirements are rejected.
 
-## English documentation revision
+### English documentation revision
 
 All 68 original Markdown documents, nine skill interface descriptions, catalogue descriptions, control text and generated report labels were reviewed and rewritten in English. The control compiler now reads English method headings. Method identifiers, source URLs and the number of procedure steps were preserved.
 
 The 40 tests, nine skill checks, 58 schema checks and 203 local link checks passed after the revision. Third-party files and the MITRE index retained their recorded hashes. These are editorial and tool checks; they do not expand the field validation described below.
 
-## Distribution revision: 9 September 2026
+### Distribution revision: 9 September 2026
 
 Five optional repositories and their active references were removed. The MITRE registry entry now records derived data and points to the bundled provenance; validation checks its source commit and reuse classification. The source registry still contains 59 entries and is not a count of every technical URL in the documentation.
 
@@ -54,7 +99,7 @@ Claude Code's native validator accepts the plugin with one expected warning: the
 
 Gitleaks 8.30.1 scanned the four existing Git commits across all refs before publication. Its four alerts were file hashes in the upstream lock, each verified against the corresponding file. No credential was identified in those alerts. The unchanged Semgrep rule results above were obtained on 8 September.
 
-## Limits
+### Limits
 
 The final review corrected finding identity after redaction, Windows path handling and candidate-status promotion. Additional tests cover scanner executable lookup, bounded output, assessment evidence requirements and release archives. The delivered reproduction script snapshots mutable observations before recording them, and its persisted actual/expected values are checked.
 
@@ -64,7 +109,7 @@ These results cover local tools and specific library behaviors. The [independent
 
 No active test was run against a client endpoint, cloud account, authenticated application, live SIEM or industrial device. Additional scanners require installation, configuration and effect checks for the project concerned. Deployment behavior still requires evidence from the running system.
 
-## Repeat the checks
+### Repeat the checks
 
 ```bash
 python3 -m unittest discover -s tests -v

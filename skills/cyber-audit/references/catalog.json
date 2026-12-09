@@ -155,7 +155,10 @@
         "epss",
         "slsa",
         "supply-tools",
-        "ssdf"
+        "ssdf",
+        "osv-usage",
+        "osv-offline",
+        "osv-source"
       ],
       "domain": "cyber-appsec",
       "module": "dependencies",
@@ -190,7 +193,8 @@
       "sources": [
         "auth",
         "oauth",
-        "asvs"
+        "asvs",
+        "owasp-multitenant"
       ],
       "domain": "cyber-appsec",
       "module": "auth",
@@ -211,7 +215,9 @@
         "wstg",
         "postgres",
         "ssrf",
-        "http11"
+        "http11",
+        "owasp-multitenant",
+        "postgres-set"
       ],
       "domain": "cyber-appsec",
       "module": "api",
@@ -342,7 +348,8 @@
         "github-actions",
         "slsa",
         "tob",
-        "ssdf"
+        "ssdf",
+        "github-actions-lockfiles"
       ],
       "domain": "cyber-appsec",
       "module": "cicd",
@@ -382,7 +389,11 @@
         "oauth",
         "runtime-skills",
         "agentsecbench",
-        "ssrf"
+        "ssrf",
+        "mcp-versioning",
+        "mcp-authorization",
+        "mcp-http",
+        "mcp-tasks"
       ],
       "domain": "cyber-appsec",
       "module": "mcp",
@@ -565,7 +576,11 @@
       "sources": [
         "ot",
         "attack",
-        "ir"
+        "ir",
+        "ot-draft",
+        "ot-backup",
+        "ot-connectivity",
+        "iec62443"
       ],
       "domain": "cyber-ot",
       "module": "ot",
@@ -615,7 +630,8 @@
         "suricata",
         "attack",
         "atlas",
-        "sigma-spec"
+        "sigma-spec",
+        "attack-updates"
       ],
       "domain": "cyber-detection",
       "module": "detection",
@@ -630,7 +646,10 @@
       ],
       "sources": [
         "ir",
-        "attack"
+        "attack",
+        "tlp",
+        "swiss-cyber-reporting",
+        "swiss-data-breach"
       ],
       "domain": "cyber-dfir",
       "module": "incident",
@@ -662,7 +681,10 @@
       "sources": [
         "cvss",
         "epss",
-        "cwe"
+        "cwe",
+        "epss-data",
+        "ssvc",
+        "kev-data"
       ],
       "domain": "cyber-core",
       "module": "triage",
@@ -697,11 +719,15 @@
         "tob",
         "agentdojo",
         "firewalls",
-        "genai-crosswalk"
+        "genai-crosswalk",
+        "cloudflare-audit",
+        "cisco-skill-scanner",
+        "agent-skills-spec"
       ],
       "domain": "cyber-core",
       "module": "research",
       "path": "cyber-core/references/modules/research.md"
     }
-  ]
+  ],
+  "updated_at": "2026-12-09"
 }

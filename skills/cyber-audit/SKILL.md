@@ -9,6 +9,8 @@ Read the [audit contract](references/engagement.md). Establish scope from the re
 
 ## Start
 
+Choose focused, full, diff or incremental review using the [review workflow](references/review-workflow.md). Preserve the nine domain entry points; load only methods relevant to the target. For a broad review, assign bounded units and reserve a cross-boundary and independent verification pass.
+
 1. Read the project instructions and KB. Identify the path, Git state, architecture and environments. The inventory reads filenames and a bounded set of manifests without executing the project.
 2. Generate the inventory and plan. Replace example paths with identified absolute paths:
 
@@ -35,5 +37,7 @@ Keep a coverage table with object, method, evidence and status. Confirm findings
 Import external results with `audit.py normalize`, then record triage decisions and prepare the report using the triage method in `cyber-core`. The generated Markdown report lists candidates; complete it with verified findings and coverage.
 
 For structured delivery, use the [assessment contract](references/assessment-format.md). Its validator checks evidence references and the support required for each status. Review the cited evidence as well; valid JSON cannot establish that an observation is true. The [synthetic review](../../examples/review-lab-report.md) shows the difference between scanner output and verified findings.
+
+When promising independent verification, record a distinct reviewer and run `assessment.py --require-independent-review`. For available local evidence, `--evidence-root /private/path` checks the recorded bytes without fetching or executing them. Missing independence or unavailable evidence remains a stated limit.
 
 For recent changes and advisories, consult the [dated references](references/sources.json) and follow the [research method](references/research-policy.md). Selected Trail of Bits references are available with [provenance and hashes](references/upstream-lock.json).

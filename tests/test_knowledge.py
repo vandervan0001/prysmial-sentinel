@@ -34,6 +34,28 @@ class KnowledgeTests(unittest.TestCase):
     def test_attack_import_without_techniques_is_incomplete(self):
         with self.assertRaises(ValueError): attack_builder.transform({'type':'bundle','objects':[]},'ics-attack')
 
+    def test_attack_import_retains_asset_and_analytic_context(self):
+        bundle={'type':'bundle','objects':[
+            {'type':'attack-pattern','id':'attack-pattern--one','name':'Technique'},
+            {'type':'x-mitre-asset','id':'x-mitre-asset--one','name':'Controller','x_mitre_sectors':['General']},
+            {'type':'x-mitre-detection-strategy','id':'x-mitre-detection-strategy--one',
+             'x_mitre_analytic_refs':['x-mitre-analytic--one']},
+            {'type':'x-mitre-analytic','id':'x-mitre-analytic--one','x_mitre_platforms':['Windows'],
+             'x_mitre_log_source_references':[{'x_mitre_data_component_ref':'data--one','name':'Synthetic log'}]}]}
+        result=attack_builder.transform(bundle,'ics-attack')
+        self.assertEqual(result[1]['x_mitre_sectors'],['General'])
+        self.assertEqual(result[2]['x_mitre_analytic_refs'],['x-mitre-analytic--one'])
+        self.assertEqual(result[3]['x_mitre_log_source_references'][0]['name'],'Synthetic log')
+
+    def test_snapshot_identifies_release_and_includes_ics_assets(self):
+        data=json.loads((knowledge.BASE/'attack/index.json').read_text())
+        self.assertEqual(data['attack_release'],'20.1')
+        asset=next(o for o in data['objects'] if o['type']=='x-mitre-asset' and o.get('attack_id'))
+        result=knowledge.search_attack(asset['attack_id'],'ics-attack',object_type='x-mitre-asset')
+        self.assertEqual(result['matches_total'],1)
+        self.assertEqual(result['results'][0]['stix_id'],asset['stix_id'])
+        self.assertEqual(knowledge.search_attack(asset['attack_id'],'ics-attack',object_type='attack-pattern')['matches_total'],0)
+
     def test_exact_technique_does_not_select_subtechniques(self):
         result=knowledge.search_attack('T1059','enterprise-attack')
         self.assertEqual(result['matches_total'],1)

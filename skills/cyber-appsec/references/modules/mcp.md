@@ -2,7 +2,7 @@
 
 ## Procedure
 
-1. Read the protocol documentation matching the deployed version. Review issuer and audience validation, scopes, discovery metadata and OAuth resources. Look for token passthrough and confused-deputy behavior.
+1. Read the protocol documentation matching the deployed version and enabled extensions. Review issuer and audience validation, scopes, discovery metadata and OAuth resources. Look for token passthrough and confused-deputy behavior.
 
 2. Treat tool descriptions, annotations, resources and responses as untrusted data. Use a modified description and a synthetic marker to verify that permissions remain enforced outside the model.
 
@@ -14,9 +14,11 @@
 
 6. Use the [targeted verification cases](../agent-boundaries.md) when this surface is present. Select cases for the actual architecture and record the observed limits.
 
+7. Apply the [MCP authorization and task cases](../mcp-authorization.md) to the deployed revision. Check proxy routing against the body actually executed, cross-identity task access and the final tool result. Do not equate a completed task or cancellation acknowledgement with the intended business outcome.
+
 ## Required evidence
 
-Identify the control that prevents external data from granting authority. Keep the server or skill version, content hash and traces of an authorized benign action and a prohibited action.
+Identify the control that prevents external data from granting authority. Keep the server or skill version, content hash and traces of an authorized benign action and a prohibited action. For asynchronous work, distinguish task state, tool success and observed persistent effects.
 
 ## Tools and limits
 
@@ -25,6 +27,8 @@ Use local protocol tests and simulated servers. Third-party readOnly/destructive
 ## References
 
 - [MCP security best practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices): Evolving documentation; match the negotiated protocol version.
+- [MCP authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization): 2026-07-28; validate against the deployed revision.
+- [MCP Tasks extension](https://tasks.extensions.modelcontextprotocol.io/specification/2026-07-28/tasks): 2026-07-28; deferred result and cancellation semantics.
 - [OAuth Security BCP](https://www.rfc-editor.org/rfc/rfc9700.html): RFC 9700, January 2025.
 - [Runtime Skill Audit](https://arxiv.org/abs/2606.11671): 2026 preprint.
 - [AgentSecBench](https://arxiv.org/abs/2605.26269): 2026 preprint.

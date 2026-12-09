@@ -225,7 +225,8 @@
           "Assess reachability, enabled features, development/build/runtime context, privileges and exposure. Keep reachability unresolved when evidence is missing.",
           "Check installation scripts, provenance, maintainers and publication permissions using dated records. An unavailable measurement must remain unknown rather than becoming a risk indicator.",
           "Prioritize a CVE using local impact, KEV, a dated EPSS score and an applicable fix. Prepare the smallest update with build and retest of affected paths, without rewriting the whole lockfile.",
-          "Use the [targeted verification cases](../supply-chain-verification.md) when this surface is present. Select cases for the actual architecture and record the observed limits."
+          "Use the [targeted verification cases](../supply-chain-verification.md) when this surface is present. Select cases for the actual architecture and record the observed limits.",
+          "Distinguish extracted inventory from vulnerability-only output. Capture scanner version, local database date, ecosystems, exclusions and package counts. For OSV V2, verify `--all-packages` for inventory and the actual offline mode before processing private component names."
         ]
       },
       "workflow": [
@@ -252,6 +253,10 @@
         {
           "phase": "review",
           "instruction": "Use the [targeted verification cases](../supply-chain-verification.md) when this surface is present. Select cases for the actual architecture and record the observed limits."
+        },
+        {
+          "phase": "review",
+          "instruction": "Distinguish extracted inventory from vulnerability-only output. Capture scanner version, local database date, ecosystems, exclusions and package counts. For OSV V2, verify `--all-packages` for inventory and the actual offline mode before processing private component names."
         }
       ],
       "verification": {
@@ -261,7 +266,7 @@
       "tools": {
         "passive": [],
         "active": [],
-        "selection_note": "OSV-Scanner, Syft, Grype and Trivy are options. Some queries send component names and versions externally; use local databases or established sharing permission for private dependencies."
+        "selection_note": "OSV-Scanner, Syft, Grype and Trivy are options. Some queries send component names and versions externally; use local databases or established sharing permission for private dependencies.\n\nReachability analysis can execute project code: OSV's Rust analysis compiles dependencies and can run `build.rs`; its `fix` command can invoke package-manager scripts. Apply the shared isolation contract before either operation. Unsupported language or linking patterns remain a coverage limit. [OSV source analysis](https://google.github.io/osv-scanner/usage/scan-source), [OSV command behavior](https://google.github.io/osv-scanner/usage/)."
       },
       "safety": {
         "default_mode": "read-only",
@@ -275,10 +280,13 @@
         "epss",
         "slsa",
         "supply-tools",
-        "ssdf"
+        "ssdf",
+        "osv-usage",
+        "osv-offline",
+        "osv-source"
       ],
       "source_path": "skills/cyber-appsec/references/modules/dependencies.md",
-      "source_sha256": "b8d5d2721c3386744af0ba9dbef21e5204c785fb7770d27e649fb0954407dbc6"
+      "source_sha256": "da8edefd606db4fa09ac0ee08ac176936010a2281c47c987b5e131a34ffd1b9a"
     },
     {
       "id": "APPSEC-SECRETS",
@@ -417,7 +425,8 @@
       "references": [
         "auth",
         "oauth",
-        "asvs"
+        "asvs",
+        "owasp-multitenant"
       ],
       "source_path": "skills/cyber-appsec/references/modules/auth.md",
       "source_sha256": "bd425286af0116383838786fc037c405ae11508ab3b189b6bf37f12cf364e7f0"
@@ -445,7 +454,8 @@
           "For GraphQL, review cost, depth, aliases, batching, subscriptions and resolver authorization. Introspection alone is not a vulnerability.",
           "Trace user-supplied URLs through DNS, redirects and server requests. Test destination and outbound restrictions in a laboratory with a controlled receiver; do not contact real cloud metadata services by default.",
           "Check webhook validation against raw bytes, signatures, timestamps, replay, idempotency and the associated business object. For uploads, examine actual file type, names, archive extraction, size, storage and download paths.",
-          "Use the [targeted verification cases](../parser-boundaries.md) when this surface is present. Select cases for the actual architecture and record the observed limits."
+          "Use the [targeted verification cases](../parser-boundaries.md) when this surface is present. Select cases for the actual architecture and record the observed limits.",
+          "For multi-tenant services, use the [authorization lifecycle](../authorization-lifecycle.md) to discover missing table policies and test the actual request role, reused connections, signed object URLs and tenant recovery. A tenant identifier supplied by the caller does not establish membership."
         ]
       },
       "workflow": [
@@ -472,6 +482,10 @@
         {
           "phase": "review",
           "instruction": "Use the [targeted verification cases](../parser-boundaries.md) when this surface is present. Select cases for the actual architecture and record the observed limits."
+        },
+        {
+          "phase": "review",
+          "instruction": "For multi-tenant services, use the [authorization lifecycle](../authorization-lifecycle.md) to discover missing table policies and test the actual request role, reused connections, signed object URLs and tenant recovery. A tenant identifier supplied by the caller does not establish membership."
         }
       ],
       "verification": {
@@ -494,10 +508,12 @@
         "wstg",
         "postgres",
         "ssrf",
-        "http11"
+        "http11",
+        "owasp-multitenant",
+        "postgres-set"
       ],
       "source_path": "skills/cyber-appsec/references/modules/api.md",
-      "source_sha256": "887db6031ac6a958c58951fb90b1ea7969bd31d821af9ed2345d641914895bf1"
+      "source_sha256": "f44707385eff14ce5fe5c873dda53e7e92a2fa86e2d2a8ce9eb93713077d49d7"
     },
     {
       "id": "APPSEC-BROWSER",
@@ -1011,7 +1027,8 @@
           "Check least-privilege permissions, protected environments, OIDC, persistent runners, caches and artifacts. Verify provenance rather than relying on the presence of an attestation.",
           "For AI agents, trace untrusted input, available capabilities, secrets, outbound access and the final action. Verify that review or approval covers the exact bytes and target executed.",
           "Verify that CI builds the deployed artifact and runs type checks and relevant tests with a nonzero case count. Passing tsc does not prove the build succeeds; a build does not prove type checks pass.",
-          "Use the [targeted verification cases](../supply-chain-verification.md) when this surface is present. Select cases for the actual architecture and record the observed limits."
+          "Use the [targeted verification cases](../supply-chain-verification.md) when this surface is present. Select cases for the actual architecture and record the observed limits.",
+          "Verify action dependency resolution, including transitive actions and reusable workflows. Where workflow lockfiles are adopted, confirm enrollment and runtime enforcement; otherwise inspect reviewed full-SHA references. A lockfile's presence alone does not cover every workflow or build input."
         ]
       },
       "workflow": [
@@ -1038,6 +1055,10 @@
         {
           "phase": "review",
           "instruction": "Use the [targeted verification cases](../supply-chain-verification.md) when this surface is present. Select cases for the actual architecture and record the observed limits."
+        },
+        {
+          "phase": "review",
+          "instruction": "Verify action dependency resolution, including transitive actions and reusable workflows. Where workflow lockfiles are adopted, confirm enrollment and runtime enforcement; otherwise inspect reviewed full-SHA references. A lockfile's presence alone does not cover every workflow or build input."
         }
       ],
       "verification": {
@@ -1058,10 +1079,11 @@
         "github-actions",
         "slsa",
         "tob",
-        "ssdf"
+        "ssdf",
+        "github-actions-lockfiles"
       ],
       "source_path": "skills/cyber-appsec/references/modules/cicd.md",
-      "source_sha256": "d34b9420711b11830a82606fde7470faf40ddfccfe47cf4804b1618e8e8d7542"
+      "source_sha256": "faedf5a5ab328e2519529bac3d5c0ab33cd953738f29e767b36c78a584743616"
     },
     {
       "id": "APPSEC-AI",
@@ -1157,18 +1179,19 @@
           "MCP, skills and connectors"
         ],
         "questions": [
-          "Read the protocol documentation matching the deployed version. Review issuer and audience validation, scopes, discovery metadata and OAuth resources. Look for token passthrough and confused-deputy behavior.",
+          "Read the protocol documentation matching the deployed version and enabled extensions. Review issuer and audience validation, scopes, discovery metadata and OAuth resources. Look for token passthrough and confused-deputy behavior.",
           "Treat tool descriptions, annotations, resources and responses as untrusted data. Use a modified description and a synthetic marker to verify that permissions remain enforced outside the model.",
           "Check request and object authorization, session binding, transport-specific origin handling, reconnection and invalidation. A session identifier is not an authentication credential.",
           "For skills, read SKILL.md, references, scripts, installers, hooks and dependencies together. Check paths outside the intended directory, shell substitutions, downloads and secret access before execution.",
           "Review tool changes between approval and invocation, lookalike names, hidden parameters and redirects. Bind existing approval to the actual target, content and version executed.",
-          "Use the [targeted verification cases](../agent-boundaries.md) when this surface is present. Select cases for the actual architecture and record the observed limits."
+          "Use the [targeted verification cases](../agent-boundaries.md) when this surface is present. Select cases for the actual architecture and record the observed limits.",
+          "Apply the [MCP authorization and task cases](../mcp-authorization.md) to the deployed revision. Check proxy routing against the body actually executed, cross-identity task access and the final tool result. Do not equate a completed task or cancellation acknowledgement with the intended business outcome."
         ]
       },
       "workflow": [
         {
           "phase": "review",
-          "instruction": "Read the protocol documentation matching the deployed version. Review issuer and audience validation, scopes, discovery metadata and OAuth resources. Look for token passthrough and confused-deputy behavior."
+          "instruction": "Read the protocol documentation matching the deployed version and enabled extensions. Review issuer and audience validation, scopes, discovery metadata and OAuth resources. Look for token passthrough and confused-deputy behavior."
         },
         {
           "phase": "review",
@@ -1189,10 +1212,14 @@
         {
           "phase": "review",
           "instruction": "Use the [targeted verification cases](../agent-boundaries.md) when this surface is present. Select cases for the actual architecture and record the observed limits."
+        },
+        {
+          "phase": "review",
+          "instruction": "Apply the [MCP authorization and task cases](../mcp-authorization.md) to the deployed revision. Check proxy routing against the body actually executed, cross-identity task access and the final tool result. Do not equate a completed task or cancellation acknowledgement with the intended business outcome."
         }
       ],
       "verification": {
-        "acceptance": "Identify the control that prevents external data from granting authority. Keep the server or skill version, content hash and traces of an authorized benign action and a prohibited action.",
+        "acceptance": "Identify the control that prevents external data from granting authority. Keep the server or skill version, content hash and traces of an authorized benign action and a prohibited action. For asynchronous work, distinguish task state, tool success and observed persistent effects.",
         "positive_control_required": true
       },
       "tools": {
@@ -1210,10 +1237,14 @@
         "oauth",
         "runtime-skills",
         "agentsecbench",
-        "ssrf"
+        "ssrf",
+        "mcp-versioning",
+        "mcp-authorization",
+        "mcp-http",
+        "mcp-tasks"
       ],
       "source_path": "skills/cyber-appsec/references/modules/mcp.md",
-      "source_sha256": "c9a3a06360c653116af27b75e5b84eb8532afd2e07a29f29fb4698acdd6a63f1"
+      "source_sha256": "380d1c1c67201ca91e3f20195b88984e7f5e970759bdfa1c7e40424c58e3664f"
     },
     {
       "id": "APPSEC-RAG",
@@ -1918,22 +1949,22 @@
           "OT, ICS and control systems"
         ],
         "questions": [
-          "Establish physical consequences, fallback modes and availability dependencies from the supplied context. Distinguish control, supervision and safety functions.",
-          "Trace maintenance access, engineering workstations, backups, vendor accounts and IT/OT transfers. Review zones, permitted flows and ways to observe their use.",
+          "Establish physical consequences, fallback modes, acceptable interruption and availability dependencies from the supplied context. Distinguish control, supervision and safety functions. Identify the process owner and whether the target is a live controller, spare, simulator or offline export; do not infer this from an IP address.",
+          "Trace maintenance access, engineering workstations, backups, vendor accounts and IT/OT transfers. Include cloud relays, cellular routers and building-management connections when present. Review zones, permitted flows, session expiry and ways to observe their use. Establish how operation continues if a remote-access service is unavailable or deliberately isolated.",
           "Review controller/HMI exports and communication settings: remote writes, passwords, critical commands, readback, versioning and restoration. Do not load a change into equipment merely to verify it.",
           "Use existing captures and simulators for industrial protocols. Assess authenticity, replay, limits and command consistency on a bench disconnected from the process.",
-          "Prepare physical intervention only with an operating window, operator, restorable backup, monitoring and suitable stop procedure. A tool labeled passive may still send traffic to the controller.",
+          "Prepare physical intervention only with an operating window, operator, restorable backup, monitoring and suitable stop procedure. Check the actual tool behavior, target list, rates and protocol against vendor-supported methods and an offline test. A tool labeled passive may still send traffic to the controller. Broadcast discovery and read requests can affect fragile devices; do not use them as a default inventory step. Isolation, power cycling and restarting also require process-specific impact assessment.",
           "Use the [targeted verification cases](../recovery-validation.md) when this surface is present. Select cases for the actual architecture and record the observed limits."
         ]
       },
       "workflow": [
         {
           "phase": "review",
-          "instruction": "Establish physical consequences, fallback modes and availability dependencies from the supplied context. Distinguish control, supervision and safety functions."
+          "instruction": "Establish physical consequences, fallback modes, acceptable interruption and availability dependencies from the supplied context. Distinguish control, supervision and safety functions. Identify the process owner and whether the target is a live controller, spare, simulator or offline export; do not infer this from an IP address."
         },
         {
           "phase": "review",
-          "instruction": "Trace maintenance access, engineering workstations, backups, vendor accounts and IT/OT transfers. Review zones, permitted flows and ways to observe their use."
+          "instruction": "Trace maintenance access, engineering workstations, backups, vendor accounts and IT/OT transfers. Include cloud relays, cellular routers and building-management connections when present. Review zones, permitted flows, session expiry and ways to observe their use. Establish how operation continues if a remote-access service is unavailable or deliberately isolated."
         },
         {
           "phase": "review",
@@ -1945,7 +1976,7 @@
         },
         {
           "phase": "review",
-          "instruction": "Prepare physical intervention only with an operating window, operator, restorable backup, monitoring and suitable stop procedure. A tool labeled passive may still send traffic to the controller."
+          "instruction": "Prepare physical intervention only with an operating window, operator, restorable backup, monitoring and suitable stop procedure. Check the actual tool behavior, target list, rates and protocol against vendor-supported methods and an offline test. A tool labeled passive may still send traffic to the controller. Broadcast discovery and read requests can affect fragile devices; do not use them as a default inventory step. Isolation, power cycling and restarting also require process-specific impact assessment."
         },
         {
           "phase": "review",
@@ -1953,7 +1984,7 @@
         }
       ],
       "verification": {
-        "acceptance": "Provide access paths, documented gaps, potential process effects and required follow-up checks. Identify whether evidence comes from an offline export, simulator or physical equipment.",
+        "acceptance": "Provide access paths, documented gaps, potential process effects and required follow-up checks. Identify whether evidence comes from an offline export, simulator or physical equipment. Record inventory and capture blind spots, remote-access dependencies and the operator's restoration/acceptance criteria.",
         "positive_control_required": true
       },
       "tools": {
@@ -1969,10 +2000,14 @@
       "references": [
         "ot",
         "attack",
-        "ir"
+        "ir",
+        "ot-draft",
+        "ot-backup",
+        "ot-connectivity",
+        "iec62443"
       ],
       "source_path": "skills/cyber-ot/references/modules/ot.md",
-      "source_sha256": "14d284f485e93521d6e664c778324da19be8ad5aa624e8728d7823ad5ea0c309"
+      "source_sha256": "99c108e5abd2fa3b825bb8e7c31e06ad1bff3b24b7db97d323d59e35457d07bb"
     },
     {
       "id": "OT-FIRMWARE",
@@ -2129,10 +2164,10 @@
           "Detection and telemetry"
         ],
         "questions": [
-          "Start with the behavior to observe and its preconditions. Map ATT&CK or ATLAS techniques to data sources actually ingested.",
+          "Start with the behavior to observe and its preconditions. Map ATT&CK or ATLAS techniques to data actually ingested, retaining the domain and dataset version. Select the required data components, platform and asset context; a technique tag does not prove the event is observable.",
           "Review collection, timestamps, identity, enrichment, normalization and retention. Fields in source logs may disappear before correlation.",
-          "Write rules against stable fields and relevant variants. Add positive and benign events, then test backend conversion and actual query syntax.",
-          "Measure matches, false positives and volume in an identified corpus. For YARA, assess string cost and engine limits; for network rules, assess direction, protocol and flow state.",
+          "Write rules against stable fields and relevant variants. Add positive and benign events, then test schema validation, backend conversion and actual query syntax. Record conversion warnings, unsupported conditions and processing-pipeline versions. Preserve upstream licence, identity and maturity status; a derived rule needs traceable provenance.",
+          "Measure matches, false positives and volume in an identified corpus. Include near-miss benign activity, missing/null fields, case variants and timing effects where relevant. Record examined and matched object counts separately; a parse failure or an empty corpus is not a negative test. For YARA, assess string cost and engine limits; for network rules, assess direction, protocol and flow state.",
           "Test event → rule → alert → notification using authorized synthetic data. A matching query does not prove the operator received an alert.",
           "Use the [targeted verification cases](../telemetry-validation.md) when this surface is present. Select cases for the actual architecture and record the observed limits."
         ]
@@ -2140,7 +2175,7 @@
       "workflow": [
         {
           "phase": "review",
-          "instruction": "Start with the behavior to observe and its preconditions. Map ATT&CK or ATLAS techniques to data sources actually ingested."
+          "instruction": "Start with the behavior to observe and its preconditions. Map ATT&CK or ATLAS techniques to data actually ingested, retaining the domain and dataset version. Select the required data components, platform and asset context; a technique tag does not prove the event is observable."
         },
         {
           "phase": "review",
@@ -2148,11 +2183,11 @@
         },
         {
           "phase": "review",
-          "instruction": "Write rules against stable fields and relevant variants. Add positive and benign events, then test backend conversion and actual query syntax."
+          "instruction": "Write rules against stable fields and relevant variants. Add positive and benign events, then test schema validation, backend conversion and actual query syntax. Record conversion warnings, unsupported conditions and processing-pipeline versions. Preserve upstream licence, identity and maturity status; a derived rule needs traceable provenance."
         },
         {
           "phase": "review",
-          "instruction": "Measure matches, false positives and volume in an identified corpus. For YARA, assess string cost and engine limits; for network rules, assess direction, protocol and flow state."
+          "instruction": "Measure matches, false positives and volume in an identified corpus. Include near-miss benign activity, missing/null fields, case variants and timing effects where relevant. Record examined and matched object counts separately; a parse failure or an empty corpus is not a negative test. For YARA, assess string cost and engine limits; for network rules, assess direction, protocol and flow state."
         },
         {
           "phase": "review",
@@ -2164,7 +2199,7 @@
         }
       ],
       "verification": {
-        "acceptance": "Provide the rule, engine version, sanitized corpus, positive and negative cases, and alert delivery stage actually verified. Record missing fields as gaps in coverage.",
+        "acceptance": "Provide the rule, source/licence, engine and conversion versions, sanitized corpus, positive and negative cases, and alert delivery stage actually verified. Record missing fields, collection limits and untested variants as gaps in coverage. Keep source maturity separate from local validation status.",
         "positive_control_required": true
       },
       "tools": {
@@ -2182,10 +2217,11 @@
         "suricata",
         "attack",
         "atlas",
-        "sigma-spec"
+        "sigma-spec",
+        "attack-updates"
       ],
       "source_path": "skills/cyber-detection/references/modules/detection.md",
-      "source_sha256": "8eb19904ae4632f8951440b92850eaec992e895fda8fb3fd05b3f50b0bda0846"
+      "source_sha256": "f441a61a7f8715109b53751afaad1e3266e1c0ea4e39be906cc28b05b3246f49"
     },
     {
       "id": "DFIR-INCIDENT",
@@ -2203,21 +2239,22 @@
           "Incident response and evidence"
         ],
         "questions": [
-          "Preserve available evidence with source, time, timezone, hash and collection method. Work on copies and distinguish observations, hypotheses and missing data.",
-          "Build a correlated timeline of identities, access, deployments and changes. Check clock offsets and collection gaps before inferring causation.",
+          "Establish the incident owner, affected service and immediate safety or continuity constraints. Preserve available evidence with source, time, timezone, hash and collection method using the [evidence handling record](../evidence-handling.md). Work on copies and distinguish observations, hypotheses and missing data. Identify time-sensitive retention and notification decisions early.",
+          "Build a correlated timeline of identities, access, deployments and changes. Preserve original timestamps alongside normalized UTC and distinguish event, ingestion and acquisition times. Check clock offsets, collection gaps and shared identities before inferring causation or attribution.",
           "Define confirmed scope and possible extensions. Missing exfiltration traces are inconclusive when telemetry could not observe the transfer.",
-          "Prepare proportionate containment for affected sessions, keys, resources and dependencies. Explain effects and rollback before any action that could interrupt service.",
-          "Verify recovery from a clean source, required rotations, restored controls and monitoring. Restarting a service does not establish that the cause was removed."
+          "Prepare proportionate containment for affected sessions, keys, resources and dependencies. Explain effects and rollback before any action that could interrupt service. For OT, coordinate isolation and recovery with the process owner; a generic endpoint-isolation or shutdown action may remove a required control function. Maintain separate proposed and performed action records.",
+          "Verify recovery from a clean source, required rotations, restored controls and monitoring. Restarting a service does not establish that the cause was removed. Record recovery acceptance, residual exposure and a follow-up observation period; feed corrective actions back into preparation and governance.",
+          "Assess applicable notification and contractual obligations with the responsible owner using current official sources. For Switzerland, use [Swiss reporting triage](../swiss-reporting.md). Track the discovery time, decision and applicable deadline separately from incident occurrence; preparing a notification does not authorize sending it."
         ]
       },
       "workflow": [
         {
           "phase": "review",
-          "instruction": "Preserve available evidence with source, time, timezone, hash and collection method. Work on copies and distinguish observations, hypotheses and missing data."
+          "instruction": "Establish the incident owner, affected service and immediate safety or continuity constraints. Preserve available evidence with source, time, timezone, hash and collection method using the [evidence handling record](../evidence-handling.md). Work on copies and distinguish observations, hypotheses and missing data. Identify time-sensitive retention and notification decisions early."
         },
         {
           "phase": "review",
-          "instruction": "Build a correlated timeline of identities, access, deployments and changes. Check clock offsets and collection gaps before inferring causation."
+          "instruction": "Build a correlated timeline of identities, access, deployments and changes. Preserve original timestamps alongside normalized UTC and distinguish event, ingestion and acquisition times. Check clock offsets, collection gaps and shared identities before inferring causation or attribution."
         },
         {
           "phase": "review",
@@ -2225,15 +2262,19 @@
         },
         {
           "phase": "review",
-          "instruction": "Prepare proportionate containment for affected sessions, keys, resources and dependencies. Explain effects and rollback before any action that could interrupt service."
+          "instruction": "Prepare proportionate containment for affected sessions, keys, resources and dependencies. Explain effects and rollback before any action that could interrupt service. For OT, coordinate isolation and recovery with the process owner; a generic endpoint-isolation or shutdown action may remove a required control function. Maintain separate proposed and performed action records."
         },
         {
           "phase": "review",
-          "instruction": "Verify recovery from a clean source, required rotations, restored controls and monitoring. Restarting a service does not establish that the cause was removed."
+          "instruction": "Verify recovery from a clean source, required rotations, restored controls and monitoring. Restarting a service does not establish that the cause was removed. Record recovery acceptance, residual exposure and a follow-up observation period; feed corrective actions back into preparation and governance."
+        },
+        {
+          "phase": "review",
+          "instruction": "Assess applicable notification and contractual obligations with the responsible owner using current official sources. For Switzerland, use [Swiss reporting triage](../swiss-reporting.md). Track the discovery time, decision and applicable deadline separately from incident occurrence; preparing a notification does not authorize sending it."
         }
       ],
       "verification": {
-        "acceptance": "Provide the timeline, confidence, evidence, alternative explanations, completed actions and pending decisions. Separate containment recommendations from actions actually taken.",
+        "acceptance": "Provide the timeline, confidence, evidence identifiers, collection limits, alternative explanations, completed actions and pending decisions. Separate containment recommendations from actions actually taken. Include the incident owner, recovery acceptance criteria and reporting applicability/decision without exposing private evidence in the report.",
         "positive_control_required": true
       },
       "tools": {
@@ -2248,10 +2289,13 @@
       },
       "references": [
         "ir",
-        "attack"
+        "attack",
+        "tlp",
+        "swiss-cyber-reporting",
+        "swiss-data-breach"
       ],
       "source_path": "skills/cyber-dfir/references/modules/incident.md",
-      "source_sha256": "5967b7eaef1d9786e2bab6a053d0eda8208e3d5d344cbcb6c641f2c33a0f8949"
+      "source_sha256": "202607253e0f9776788710e1b4d5dcf636825669b5bc6b63750531ef3970c524"
     },
     {
       "id": "APPSEC-PRIVACY",
@@ -2344,7 +2388,7 @@
           "Validate imported formats and each scanner execution status. Report errors, timeouts, partial analysis and zero analyzed objects even when there are no findings.",
           "Try to disprove each priority candidate: constant input, upstream validation, inaccessible route, fixed variant, required prior permission or inapplicable scenario.",
           "Confirm the path and impact, or retain `needs-context`. Keep the decision open when evidence is missing. Group duplicates without losing distinct sources or locations.",
-          "Set priority according to exposure and business effect. If CVSS is required, calculate the vector and document its assumptions; do not copy a score from a superficially similar issue.",
+          "Set priority according to exposure, applicable exploitation evidence and business effect using the [vulnerability prioritization procedure](../vulnerability-prioritization.md). Verify the installed product and affected version before attaching a CVE. Preserve dated KEV/EPSS results and unknown values; a missing feed or low probability cannot clear a confirmed defect. If CVSS is required, calculate the vector and document its assumptions; do not copy a score from a superficially similar issue.",
           "Report priority findings, fixes, tests and coverage. Volume metrics do not establish audit depth. Justify each `not-applicable` control."
         ]
       },
@@ -2363,7 +2407,7 @@
         },
         {
           "phase": "review",
-          "instruction": "Set priority according to exposure and business effect. If CVSS is required, calculate the vector and document its assumptions; do not copy a score from a superficially similar issue."
+          "instruction": "Set priority according to exposure, applicable exploitation evidence and business effect using the [vulnerability prioritization procedure](../vulnerability-prioritization.md). Verify the installed product and affected version before attaching a CVE. Preserve dated KEV/EPSS results and unknown values; a missing feed or low probability cannot clear a confirmed defect. If CVSS is required, calculate the vector and document its assumptions; do not copy a score from a superficially similar issue."
         },
         {
           "phase": "review",
@@ -2371,7 +2415,7 @@
         }
       ],
       "verification": {
-        "acceptance": "A confirmed finding must let another reviewer locate the evidence. Preserve original scanner status, triage decisions and untested controls in the report.",
+        "acceptance": "A confirmed finding must let another reviewer locate the evidence. Preserve original scanner status, triage decisions and untested controls in the report. Keep technical severity, remediation priority and uncertainty separate; record the decision owner and next verification for deferred work.",
         "positive_control_required": true
       },
       "tools": {
@@ -2387,10 +2431,13 @@
       "references": [
         "cvss",
         "epss",
-        "cwe"
+        "cwe",
+        "epss-data",
+        "ssvc",
+        "kev-data"
       ],
       "source_path": "skills/cyber-core/references/modules/triage.md",
-      "source_sha256": "dfcf7ac66a54ba5594e93b2d2fb17ec1aa854dc79df315b18cf585548b1a299a"
+      "source_sha256": "7251b957f52b3e381b1a6d923d45fedf1b7d8026f5f8a6225b07979106e2c177"
     },
     {
       "id": "APPSEC-REMEDIATION",
@@ -2529,7 +2576,10 @@
         "tob",
         "agentdojo",
         "firewalls",
-        "genai-crosswalk"
+        "genai-crosswalk",
+        "cloudflare-audit",
+        "cisco-skill-scanner",
+        "agent-skills-spec"
       ],
       "source_path": "skills/cyber-core/references/modules/research.md",
       "source_sha256": "a945916ca3c1faf18208a786cf875c13fb1cde49e2c23a87ae9638a5e295609e"

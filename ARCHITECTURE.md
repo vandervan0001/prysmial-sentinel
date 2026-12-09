@@ -58,6 +58,8 @@ Edit methods in `references/modules/*.md` or the domain reference files. Additio
 
 The MITRE snapshot is a derived index, identified by its source commit and input bundle hashes. Trail of Bits file contents are unchanged. Their entry files are named `SOURCE.md` to prevent discovery as additional skills. The provenance lock records the path mapping.
 
+The December snapshot uses ATT&CK 20.1 and retains ICS asset objects, analytic references, log-source context and mutable detection parameters. `knowledge.py attack --type` narrows queries to a supported object type and every response identifies the snapshot release/commit. This is a dated, selected-field index, not a live threat feed or a full STIX database.
+
 Claude Code's plugin manifests live in `.claude-plugin/`. The plugin contains the whole library, preserving references between domains. Codex continues to use the symlink installer. [PLATFORMS.md](PLATFORMS.md) documents both clients.
 
 Targeted guides live beside the domain references and are loaded through the relevant methods. They add test matrices without adding discoverable skill entry points. Scanner candidates and [reviewed assessments](skills/cyber-audit/references/assessment-format.md) have separate contracts; structural validity does not establish security.
@@ -67,6 +69,10 @@ Targeted guides live beside the domain references and are loaded through the rel
 Pass the objective, asset and version, identity, established permissions, hypothesis, available evidence and unresolved question. Return the finding, status, preconditions, effect, reference, proposed fix and a check that could disprove the finding.
 
 Plan entries remain `not-tested` until execution. Scanner imports remain `candidate`. A status of `confirmed`, `fixed` or `retested` requires an explicit decision and evidence in the audit record. Coverage records distinguish tested, partial, untested, inapplicable and blocked checks.
+
+The [review workflow](skills/cyber-audit/references/review-workflow.md) distinguishes full, focused, diff and incremental review. Reuse the control ledger for bounded units and reconcile cross-unit paths. Optional independent-review records bind a distinct author/reviewer and a decision to the target or fix revision. The validator enforces this contract when supplied or explicitly required; it cannot authenticate a reviewer.
+
+Optional evidence byte verification uses an explicitly supplied physical root, descriptor-relative no-follow reads, regular files and fixed byte limits. It never fetches source URLs or executes evidence. Platforms without the necessary filesystem primitives fail this optional check explicitly.
 
 ## Updates
 

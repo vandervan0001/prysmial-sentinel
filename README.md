@@ -6,7 +6,19 @@ Created by [vandervan](https://github.com/vandervan0001), as part of [Prysmial](
 
 The library contains nine skills: one audit coordinator and eight domains. They provide 36 specialist methods and 58 searchable controls. Local tools handle project inventory, audit planning, a limited Semgrep scan and scanner report imports. The methods guide the rest of the review.
 
-Seven targeted guides provide test cases for authorization across jobs and caches, parser boundaries, agent permissions, release provenance, cryptographic migration, telemetry and OT recovery. A [reproducible review example](examples/review-lab-report.md) shows three defects that the bundled scanner patterns do not detect.
+Targeted guides provide test cases for authorization across jobs and caches, parser boundaries, agent permissions, MCP authorization, release provenance, cryptographic migration, telemetry and OT recovery. A [reproducible review example](examples/review-lab-report.md) shows three defects that the bundled scanner patterns do not detect.
+
+## December 2026 update — 0.4.0
+
+- Focused, full, diff and incremental [review workflows](skills/cyber-audit/references/review-workflow.md), with cross-boundary checks and traceable independent verification.
+- Optional assessment gates for independent reviewers and local evidence SHA-256 checks, while preserving existing assessment records.
+- ATT&CK **20.1**: 30,106 indexed objects across Enterprise, ICS and Mobile; ICS assets and analytic/log-source context retained.
+- Updated selected Trail of Bits material: **338 pinned files**, licence and path mappings preserved.
+- Detailed MCP authorization and asynchronous-task cases; tenant/RLS lifecycle, OSV inventory and CI dependency verification.
+- OT backup and remote-maintenance checks, incident evidence handling, conditional Swiss reporting guidance and dated vulnerability prioritization.
+- **87 source references**, including 40 with a dated semantic review for this update, plus an offline review-date report. Older sources retain their historical dates.
+
+The [research review](RESEARCH.md#december-2026-review) explains the selected approaches, exact upstream commits and limits. A [fresh-context exercise](examples/forward-review-2026-12-09.md) records the new skill's behavior against a synthetic service and a misleading target README.
 
 ## Install and start
 
@@ -101,13 +113,15 @@ The OT domain includes Modbus, S7, PROFINET, EtherNet/IP/CIP and OPC UA, plus Si
 - Offline searches across MITRE ATT&CK Enterprise, ICS and Mobile, and controls filtered by domain or protocol.
 - Checks for catalogue consistency, local links, skill metadata and imported file integrity.
 - Assessment validation that requires supporting evidence for reviewed finding and coverage statuses.
+- Optional independent-review gates and bounded local byte verification, with no evidence download or execution.
+- Offline source-review status that distinguishes semantic review from a reachable URL.
 - Versioned release archives with complete file manifests and verification without extraction.
 
 See the [commands and limits](skills/cyber-audit/references/tooling.md). Semgrep must already be installed to run a scan. Other tools mentioned in the methods need to be selected, installed and checked for the project. Imported findings remain candidates until their cause and impact are verified.
 
 ## Validation
 
-Local validation passed 70 tests and the Semgrep rule checks. Claude Code installation and discovery were checked with the native client. An independent agent review exercised one synthetic service with 27 local checks. These results do not establish coverage across every stack or live client system. See the [validation record](VALIDATION.md) for the cases and environments checked.
+The December update passes the local tool and fixture tests, package verification and source-integrity checks. It also received an independent code review and a fresh-context agent exercise. The earlier Semgrep execution and native Claude installation checks remain historical; those clients were not available to rerun here. See the [validation record](VALIDATION.md) for exact results, dates and limits. These checks do not establish coverage across every stack or live client system.
 
 Technical references and review history are kept in the [research notes](RESEARCH.md). [Third-party notices](THIRD_PARTY_NOTICES.md) cover bundled documentation and data.
 

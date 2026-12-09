@@ -41,4 +41,17 @@ Read the [shared contract](../cyber-audit/references/engagement.md). Start from 
 
 Read the [domain guide](references/domain.md) for tool selection and handoffs. Bundled third-party references do not authorize tool execution.
 
+## Targeted verification
+
+Load only the procedure relevant to the selected method:
+
+| Surface | Procedure |
+|---|---|
+| MCP authorization, routing or deferred tools | [MCP authorization and asynchronous effects](references/mcp-authorization.md) |
+| Retrieved instructions, approvals or delegation | [Agent authority and evaluation](references/agent-boundaries.md) |
+| Shared data, RLS, revocation or background jobs | [Authorization across time and storage](references/authorization-lifecycle.md) |
+| Dependencies, CI or delivered artifacts | [Verify what gets released](references/supply-chain-verification.md) |
+| URLs, uploads or multiple parsers | [Parser and interpretation boundaries](references/parser-boundaries.md) |
+| Cryptographic inventories or migration | [Cryptographic agility](references/crypto-agility.md) |
+
 Report findings with the [evidence template](../cyber-audit/references/finding-template.md), separating verified coverage, hypotheses and untested checks.

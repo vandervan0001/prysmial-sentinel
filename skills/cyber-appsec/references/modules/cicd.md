@@ -14,6 +14,8 @@
 
 6. Use the [targeted verification cases](../supply-chain-verification.md) when this surface is present. Select cases for the actual architecture and record the observed limits.
 
+7. Verify action dependency resolution, including transitive actions and reusable workflows. Where workflow lockfiles are adopted, confirm enrollment and runtime enforcement; otherwise inspect reviewed full-SHA references. A lockfile's presence alone does not cover every workflow or build input.
+
 ## Required evidence
 
 Provide the event → data → privileged step path and identify the code executed. Use synthetic receivers in place of external actions for local demonstrations.
@@ -29,6 +31,7 @@ Read the [Trail of Bits method](../../../cyber-audit/references/upstream/trailof
 ## References
 
 - [GitHub Actions security](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions): Software delivery.
+- [GitHub workflow dependency lockfiles](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles): Runtime action resolution; reusable workflow calls require separate pinning.
 - [SLSA](https://slsa.dev/spec/v1.2/): 1.2; approved specification, source and build tracks.
 - [Trail of Bits skills](https://github.com/trailofbits/skills): Snapshot recorded in upstream-lock.json.
 

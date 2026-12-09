@@ -18,4 +18,6 @@ Read the [shared contract](../cyber-audit/references/engagement.md). Start from 
 
 Read the [domain guide](references/domain.md) for tool selection and handoffs. Bundled third-party references do not authorize tool execution.
 
+For restoration or maintenance access, use [recovery validation](references/recovery-validation.md). For equipment traffic or assurance requirements, use [protocol analysis](references/protocols.md) and [IEC 62443 applicability](references/iec62443.md). Start from supplied files and existing captures; an industrial device being reachable does not make a general network scan appropriate.
+
 Report findings with the [evidence template](../cyber-audit/references/finding-template.md), separating verified coverage, hypotheses and untested checks.

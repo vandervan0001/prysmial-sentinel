@@ -17,4 +17,6 @@ Read the [shared contract](../cyber-audit/references/engagement.md). Start from 
 
 Read the [domain guide](references/domain.md) for tool selection and handoffs. Bundled third-party references do not authorize tool execution.
 
+Use [evidence handling](references/evidence-handling.md) for an investigation record and [Swiss reporting triage](references/swiss-reporting.md) when the affected organization or personal-data processing is in scope. Establish reporting applicability from the actual organization and facts; prepare a reviewable notification without submitting it unless sending is authorized.
+
 Report findings with the [evidence template](../cyber-audit/references/finding-template.md), separating verified coverage, hypotheses and untested checks.

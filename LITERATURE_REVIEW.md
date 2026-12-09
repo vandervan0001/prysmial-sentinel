@@ -1,6 +1,6 @@
 # Literature review: 8 September 2026
 
-This review selected primary sources that could change Sentinel's audit decisions: current standards and protocol guidance, implementation documentation, and research with an inspectable evaluation method. It is a targeted review, not an exhaustive survey of security literature. The registry contains 59 references; link availability is recorded separately from substantive review.
+This historical September review selected primary sources that could change Sentinel's audit decisions: current standards and protocol guidance, implementation documentation, and research with an inspectable evaluation method. It is a targeted review, not an exhaustive survey of security literature. The registry contained 59 references at that time; link availability was recorded separately from substantive review. See the [December update](RESEARCH.md#december-2026-review) for the newer material and individually dated reviews.
 
 ## Standards and implementation guidance
 

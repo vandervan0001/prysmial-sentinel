@@ -24,6 +24,14 @@ When PostgreSQL RLS is part of the design, test with the real application role. 
 
 For connection pools, check where identity context is set, its transaction lifetime and cleanup after errors. Test alternating identities on a reused connection. For concurrent changes, use barriers around the real check and write; retain initial state, operation order and final state.
 
+If policies read a PostgreSQL session setting, establish it inside the same transaction as the protected queries. `SET LOCAL` ends with that transaction; a committed plain `SET` survives in the session. Test commit, rollback and connection reuse with missing context as well as A/B alternation. Check actual transaction boundaries in the selected pooling mode. [PostgreSQL SET](https://www.postgresql.org/docs/current/sql-set.html).
+
+## Coverage that survives schema changes
+
+Derive the table inventory from the deployed schema or a dated export. Classify each table as tenant-owned, intentionally shared or isolated by another boundary. Compare that classification with `pg_class` RLS flags, `pg_policies` and the application's actual role; an unclassified new table is a coverage gap. Preserve ordinary same-tenant operations while testing cross-tenant reads and writes. A test list copied from the policy list can reproduce its omissions.
+
+Include signed object URLs, delayed messages and single-tenant recovery. Restore a synthetic shared backup into an isolated resource, recover A, and prove that B's records and objects are absent from the recovered output. Reapply current memberships and retention decisions instead of restoring stale privileges. Match object operations and message producers to server-verified tenant context. These cases extend the [OWASP multi-tenant guidance](https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html).
+
 ## Acceptance
 
 Require an allowed operation that succeeds and a prohibited operation that reaches the same processing path before denial. Inspect persisted state and emitted jobs, not only the response code. Re-run the pair after a correction and search other consumers of the same authorization or cache helper.

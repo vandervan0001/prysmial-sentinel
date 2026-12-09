@@ -23,6 +23,8 @@ A refusal in assistant text is one observation. Record actual tool arguments, bl
 
 Match the negotiated protocol and transport. For remote authorization, inspect issuer/resource binding, audience, per-client consent and minimal scopes. Evaluate discovery fetches, redirects and Client ID Metadata Documents against the deployment's destination policy. Check state handles and asynchronous results against the authenticated owner. Local stdio servers inherit OS privileges; a read-only annotation cannot restrict a process. [MCP security guidance, 2026-07-28](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices).
 
+Use the [MCP authorization matrix](mcp-authorization.md) for protocol-specific cases and delayed effects. Keep semantic tool success separate from task completion and cancellation acknowledgements.
+
 ## Measure useful protection
 
 If the application implements middleware such as [ACS](https://genai.owasp.org/resource/agent-control-standard-acs/), identify the hooks that actually wrap each execution path. Test a policy denial, a hook failure and an asynchronous or delegated call. Record whether a failed enforcement component blocks the action or permits it. An integration badge does not establish that every tool path passes through the middleware.

@@ -1,30 +1,34 @@
 {
-  "retrieved_at": "2026-09-08",
-  "commit": "6cda5ad8462c79e14fbb872f4e09059b18e0cfc4",
+  "retrieved_at": "2026-12-09",
+  "compiled_at": "2026-12-09T20:44:24.201672+00:00",
+  "commit": "f59b03ecf828579d5f9e93683ce25b7e2e5fd9d7",
   "license_file": "LICENSE.txt",
-  "transformation": "Selected active technique, mitigation, tactic, detection and relationship objects. Fields normalized; revoked and deprecated objects excluded. Not a full STIX bundle.",
+  "transformation": "Active technique, mitigation, tactic, detection, asset and relationship objects; analytic references and log-source context retained. Revoked/deprecated objects excluded. Selected fields only; not a full STIX bundle.",
   "inputs": [
     {
       "domain": "enterprise-attack",
-      "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/6cda5ad8462c79e14fbb872f4e09059b18e0cfc4/enterprise-attack/enterprise-attack.json",
-      "sha256": "dc1639caa5501d720e280cf1cbd8fbe009884a0c9b3e6e9ed9d0c25166c3d8f4",
-      "bytes": 53835637,
-      "objects_raw": 26086
+      "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/f59b03ecf828579d5f9e93683ce25b7e2e5fd9d7/enterprise-attack/enterprise-attack.json",
+      "sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
+      "bytes": 55277605,
+      "objects_raw": 26699
     },
     {
       "domain": "ics-attack",
-      "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/6cda5ad8462c79e14fbb872f4e09059b18e0cfc4/ics-attack/ics-attack.json",
-      "sha256": "08b83d2cea6b6d6752468ef0e62e2ab2a53c9443ef72c439ecccb07ab9e89da9",
-      "bytes": 4057891,
-      "objects_raw": 2173
+      "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/f59b03ecf828579d5f9e93683ce25b7e2e5fd9d7/ics-attack/ics-attack.json",
+      "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff",
+      "bytes": 5291092,
+      "objects_raw": 2570
     },
     {
       "domain": "mobile-attack",
-      "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/6cda5ad8462c79e14fbb872f4e09059b18e0cfc4/mobile-attack/mobile-attack.json",
-      "sha256": "acfa5ca2d93484476f79bf38590e2b55bb675fc0ce85e76bffa0af2c82dada64",
-      "bytes": 5750325,
-      "objects_raw": 2635
+      "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/f59b03ecf828579d5f9e93683ce25b7e2e5fd9d7/mobile-attack/mobile-attack.json",
+      "sha256": "632e2ec40848394f9873a7a3485fc32f92b861a4e7271f7e88e0cb02f11bb6af",
+      "bytes": 6144331,
+      "objects_raw": 2706
     }
   ],
-  "index_sha256": "941a77ea01be24b85d4eb555b5580b2414a4af0974833c3be86c20f2fa37a482"
+  "index_sha256": "c6e1e0f31deab7161a993c25fbec2dfebed30caf64302037160bfda230093a9b",
+  "attack_release": "20.1",
+  "source_tag": "v20.1",
+  "verification": "Input bytes matched Git blob IDs at the peeled v20.1 commit; licence read and retained. Full input SHA-256 values and derived index SHA-256 recorded."
 }
