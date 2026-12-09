@@ -10,7 +10,45 @@ Seven targeted guides provide test cases for authorization across jobs and cache
 
 ## Install and start
 
-Use Python 3.10 or later. For Codex, clone the repository, preview the installation and apply it:
+Use Python 3.10 or later for the library's local tools. Both clients use the same nine skills, including their references and scripts.
+
+### Claude Code
+
+Install [Claude Code](https://code.claude.com/docs/en/overview) and sign in if you have not already. Open a terminal in the project you want to review, then start the client:
+
+```bash
+claude
+```
+
+Run these two commands **inside Claude Code**, one at a time:
+
+```text
+/plugin marketplace add vandervan0001/prysmial-sentinel
+/plugin install prysmial-sentinel@prysmial-sentinel
+```
+
+Choose **user** scope to use the nine skills across your projects, or **project** scope to share the plugin setting with collaborators in the current repository. Follow the client's reload instructions or start a new Claude Code session.
+
+Run `/plugin` and check that `prysmial-sentinel` appears as enabled in the Installed tab. Then start an audit in the project to review:
+
+```text
+/prysmial-sentinel:cyber-audit Review this project in depth. Start with the repository and local tests. Report confirmed findings, supporting evidence and checks that still require the running application.
+```
+
+To use a domain directly, replace `cyber-audit` with its name, for example `/prysmial-sentinel:cyber-ot`. The plugin includes all nine skills; you do not need to copy them individually into `.claude/skills`.
+
+For an existing installation, run these commands **in your terminal**, outside Claude Code:
+
+```bash
+claude plugin marketplace update prysmial-sentinel
+claude plugin update prysmial-sentinel@prysmial-sentinel
+```
+
+Then follow the client's reload instructions or start a new session. See [client setup](PLATFORMS.md#claude-code) for installation from the terminal and local plugin loading. These instructions are for Claude Code; uploading this repository to the Claude web chat does not install the plugin. Installation and update commands follow the [Claude Code documentation](https://code.claude.com/docs/en/plugins/install).
+
+### Codex
+
+Clone the repository, preview the installation and apply it:
 
 ```bash
 git clone https://github.com/vandervan0001/prysmial-sentinel.git
@@ -23,16 +61,7 @@ A ZIP and SHA-256 checksum are also available in the [GitHub releases](https://g
 
 The installer links the nine skills into the Codex skills directory. It refuses conflicting paths and preserves existing skills. Keep this repository in place; if you move it, recreate the links. Codex may need a new task or a skill reload to discover them.
 
-For Claude Code, install the plugin inside the client:
-
-```text
-/plugin marketplace add vandervan0001/prysmial-sentinel
-/plugin install prysmial-sentinel@prysmial-sentinel
-```
-
-Then use `/prysmial-sentinel:cyber-audit` in the project to review. See [client setup](PLATFORMS.md) for local plugin loading, updates and domain commands.
-
-In Codex, start the review with:
+Start the review with:
 
 ```text
 $cyber-audit Review this project in depth. Start with the repository and local tests. Report confirmed findings, supporting evidence and checks that still require the running application.
